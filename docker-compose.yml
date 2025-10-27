@@ -4,5 +4,5 @@ services:
     build: .
     container_name: subway_api
     ports:
-      - "8000:8000"
+      - "7100:8000"
     restart: always

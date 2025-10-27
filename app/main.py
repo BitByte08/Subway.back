@@ -2,9 +2,23 @@ from fastapi import FastAPI
 import uvicorn
 from services.analyzer import *
 from services.location_loader import filter_busan
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI()
 
+origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://subway.bitworkspace.kr"
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,          # 허용할 Origin 목록
+    allow_credentials=True,
+    allow_methods=["*"],            # 모든 HTTP 메서드 허용 (GET, POST 등)
+    allow_headers=["*"],            # 모든 헤더 허용
+)
 
 @app.get("/stations/usage/all")
 async def stations_usage_all():
